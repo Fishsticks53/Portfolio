@@ -11,12 +11,13 @@ and the site rebuilds and redeploys. No component needs touching.
 | In the file | Becomes |
 | --- | --- |
 | header (`name`, `email`, `github`, `linkedin`, `resume`) | hero, header, contact; leave `linkedin:` empty to hide the button |
+| header `headline:` and `openTo:` | the big opening line (`~~word~~` is struck through, `**word**` is circled) and the line above your email |
 | `## Summary`, `## Facts` | the intro paragraph and the stat strip |
 | `## Experience` > `### Role \| Company \| Dates \| now` | the scrolling timeline (add `\| now` to the current role) |
-| `## Projects` > `### Name \| Tagline \| Dates` + `stack:` + paragraphs | the work section. Demos exist for Gatekeeper, CARESUM, ReviewOp + FACET and Cool Tools (matched by name); a new project still renders as text |
+| `## Projects` > `### Name \| Tagline \| Dates` + `stack:` + optional `note:` + paragraphs | the work section (`note:` is the handwritten line shown on hover). Demos exist for Gatekeeper, CARESUM, ReviewOp + FACET, Cool Tools and Space7 (matched by name); a new project still renders as text |
 | the bullets under Cool Tools: `- Tool \| description` | the tool dock and its descriptions |
 | `## Publication`, `## Education`, `## Certification` | the paper page, college card and certificate |
-| `## Skills` > `### Group` > `- Name \| where I used it` | the tools board (the part after `\|` shows on hover) |
+| `## Skills` > `### Group` > `- Name \| where I used it` | the skill pills (the part after `\|` shows on hover or tap) |
 
 A mistake in the file fails the build with a message naming the section or line.
 To replace the downloadable resume, overwrite `public/My_Resume.pdf` and keep `resume:` pointing at it.
@@ -50,5 +51,6 @@ For a custom domain later, point the domain at Pages and drop `BASE_PATH` from t
 - `content/resume.md`: the single source of truth
 - `lib/resume.ts`: parser and types; `lib/resume.test.ts`: its tests
 - `app/`, `components/`: the page, rendered to static HTML at build time
-- `lib/fx/`: client-side effects (project demos, the Pip mascot, scroll behavior). The page is complete without them and they respect `prefers-reduced-motion`.
-- `lib/icons.ts`: brand icon paths (Simple Icons); lettered tiles stand in where no icon exists
+- `components/demos/`: the animated project demos
+- `lib/fx/`: client-side effects (skill pills, scroll behavior). The page is complete without the demos and effects moving, and they respect `prefers-reduced-motion`.
+- `lib/icons.ts`: brand icon paths (Simple Icons); a skill with no icon shows its name alone

@@ -1,38 +1,42 @@
 import type { Resume } from "@/lib/resume";
-import { STAGES } from "./stages";
+import { DEMOS } from "./demos";
 
 export function Work({ r }: { r: Resume }) {
-  const tools = r.projects.find((p) => p.tools.length)?.tools ?? [];
   return (
     <section id="work">
       <div className="sh">
-        <h2 data-perch>Projects</h2>
-        <span className="kick">2025 – present · each demo uses an illustrative example</span>
+        <h2>Projects</h2>
+        <span className="kick">Each demo uses an illustrative example</span>
       </div>
-      <div id="feats">
-        {r.projects.map((p) => {
-          const stage = STAGES[p.name];
+      <div>
+        {r.projects.map((p, i) => {
+          const demo = DEMOS[p.name];
+          // A demo names its own tools, so the chips list them only when there is no demo.
+          const chips = !demo && p.tools.length ? p.tools.map((t) => t.name) : p.stack;
           return (
-            <article key={p.name} className={`feat rv${stage?.flip ? " flip" : ""}`}>
-              <div className="copy">
+            // The first project starts open so a demo is on view without a click.
+            <details key={p.name} className="row rv" open={i === 0} data-note={p.note}>
+              <summary>
                 <h3>{p.name}</h3>
-                <p className="tag">{p.tagline} · {p.dates}</p>
-                <ul className="project-points">
-                  {p.paragraphs.map((t) => <li key={t}>{t}</li>)}
-                </ul>
-                <div className="chips">
-                  {p.tools.length
-                    ? p.tools.map((t) => <span key={t.name} data-tool-chip data-react="think">{t.name}</span>)
-                    : p.stack.map((s) => <span key={s} data-react="think">{s}</span>)}
+                <span>{p.tagline} · {p.dates}</span>
+              </summary>
+              <div className="feat">
+                <div className="copy">
+                  <ul className="project-points">
+                    {p.paragraphs.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                  <div className="chips">
+                    {chips.map((s) => <span key={s}>{s}</span>)}
+                  </div>
                 </div>
+                {demo && (
+                  <div>
+                    {demo(p.tools)}
+                    <p className="cap">Illustrative example, not real data.</p>
+                  </div>
+                )}
               </div>
-              {stage && (
-                <div>
-                  {stage.render(tools)}
-                  <p className="cap">Illustrative example, not real data.</p>
-                </div>
-              )}
-            </article>
+            </details>
           );
         })}
       </div>

@@ -7,14 +7,14 @@ export function Experience({ r }: { r: Resume }) {
   return (
     <section id="experience">
       <div className="sh">
-        <h2 data-perch>Where I’ve <span className="serif">worked</span></h2>
+        <h2>Where I’ve worked</h2>
         <span className="kick">{r.experience.length} roles</span>
       </div>
       <div className="tline" id="tline">
         <i className="tl-rail" />
         <i className="tl-fill" id="tlFill" />
         {r.experience.map((j) => (
-          <article key={j.role + j.dates} className={`tj${j.now ? " cur" : ""}`} data-perch data-react="think">
+          <article key={j.role + j.dates} className={`tj${j.now ? " cur" : ""}`}>
             <div className="when num pp" style={i(0)}>{j.dates}</div>
             <span className="dot" style={i(0)} />
             <div className="tb">

@@ -1,30 +1,24 @@
-// Page-level behavior: cursor glow, scroll reveals, the experience timeline, magnetic buttons,
-// the tools board hover text and the copy-email button. Content stays visible without any of this.
+// Page-level behavior: theme switch, scroll reveals, the summary lighting up, the experience
+// timeline, the cursor dot and project notes, magnetic buttons and the copy-email button.
+// Content stays visible without any of this.
 import { $, qs, qsa, listen, all, clamp, reducedMotion, type Disposer } from "./util";
 
 export function initPage(email: string): Disposer {
   const still = reducedMotion();
+  const mouse = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const root = document.documentElement;
   const ds: Disposer[] = [];
 
-  /* Cursor glow: run frames only while the pointer is moving. */
-  const glow = $("glow");
-  let tx = innerWidth * 0.62, ty = innerHeight * 0.28, x = tx, y = ty, raf = 0;
-  glow.style.transform = `translate3d(${x}px,${y}px,0)`;
-  if (!still && matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    const follow = () => {
-      raf = 0;
-      x += (tx - x) * 0.07;
-      y += (ty - y) * 0.07;
-      glow.style.transform = `translate3d(${x}px,${y}px,0)`;
-      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) raf = requestAnimationFrame(follow);
-    };
-    ds.push(listen(window, "pointermove", (e) => {
-      tx = (e as PointerEvent).clientX;
-      ty = (e as PointerEvent).clientY;
-      if (!raf) raf = requestAnimationFrame(follow);
-    }, { passive: true }));
-  }
-  ds.push(() => cancelAnimationFrame(raf));
+  /* theme switch */
+  const sw = $("theme");
+  const light = () => root.dataset.theme === "light";
+  sw.setAttribute("aria-pressed", String(light()));
+  ds.push(listen(sw, "click", () => {
+    const next = light() ? "dark" : "light";
+    root.dataset.theme = next;
+    sw.setAttribute("aria-pressed", String(next === "light"));
+    localStorage.setItem("theme", next);
+  }));
 
   /* reveal: only elements already below the fold are lowered, so the first screen is complete at load */
   if (!still) {
@@ -42,7 +36,7 @@ export function initPage(email: string): Disposer {
     });
     ds.push(() => io.disconnect());
 
-    /* pop-in groups: timeline roles, paper, college and certificate cards, tool groups */
+    /* pop-in groups: timeline roles, paper, college and certificate cards */
     const timers: ReturnType<typeof setTimeout>[] = [];
     const pop = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) {
@@ -52,7 +46,7 @@ export function initPage(email: string): Disposer {
         timers.push(setTimeout(() => el.classList.remove("js", "in"), 2600));
       }
     }), { rootMargin: "0px 0px -12% 0px" });
-    qsa(".tj,.paper,.vit,.cert,.sg").forEach((el) => {
+    qsa(".tj,.paper,.vit,.cert").forEach((el) => {
       if (el.getBoundingClientRect().top > innerHeight * 0.92) {
         el.classList.add("js");
         pop.observe(el);
@@ -62,6 +56,25 @@ export function initPage(email: string): Disposer {
       pop.disconnect();
       timers.forEach(clearTimeout);
     });
+  }
+
+  /* the summary lights up word by word as it is scrolled into view */
+  if (!still) {
+    const say = $("say");
+    const text = say.textContent ?? "";
+    const words = text.split(" ").map((w) => {
+      const s = document.createElement("span");
+      s.textContent = w;
+      return s;
+    });
+    say.replaceChildren(...words.flatMap((s, i) => (i ? [" ", s] : [s])));
+    const paint = () => {
+      const r = say.getBoundingClientRect();
+      const p = (innerHeight * 0.85 - r.top) / (r.height * 0.9);
+      words.forEach((w, i) => w.classList.toggle("dim", i / words.length >= p));
+    };
+    ds.push(listen(window, "scroll", paint, { passive: true }), listen(window, "resize", paint), () => (say.textContent = text));
+    paint();
   }
 
   /* the timeline line fills as the section scrolls past */
@@ -75,8 +88,31 @@ export function initPage(email: string): Disposer {
     upd();
   }
 
-  /* magnetic buttons lean toward the cursor on devices that hover */
-  if (!still && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  if (!still && mouse) {
+    const dot = document.createElement("div"), note = document.createElement("div");
+    dot.className = "cursor-dot";
+    note.className = "cursor-note";
+    dot.setAttribute("aria-hidden", "true");
+    note.setAttribute("aria-hidden", "true");
+    document.body.append(note, dot);
+    const hide = () => note.classList.remove("on");
+    ds.push(
+      listen(window, "pointermove", (e) => {
+        const p = e as PointerEvent, on = p.target as Element;
+        dot.style.translate = `${p.clientX}px ${p.clientY}px`;
+        dot.classList.toggle("big", !!on.closest("a,button,summary"));
+        // The note follows the pointer over a project title only, never over its demo.
+        const text = on.closest("summary")?.parentElement?.dataset.note;
+        if (!text) return hide();
+        note.textContent = text;
+        note.style.translate = `${Math.min(p.clientX + 30, innerWidth - 270)}px ${p.clientY + 28}px`;
+        note.classList.add("on");
+      }, { passive: true }),
+      listen(window, "scroll", hide, { passive: true }),
+      () => { dot.remove(); note.remove(); },
+    );
+
+    /* magnetic buttons lean toward the cursor */
     qsa(".btn").forEach((b) => {
       ds.push(listen(b, "pointermove", (e) => {
         const r = b.getBoundingClientRect(), p = e as PointerEvent;
@@ -85,46 +121,24 @@ export function initPage(email: string): Disposer {
     });
   }
 
-  /* tools board: hover or focus shows where a tool was used */
-  const board = document.getElementById("stack"), info = document.getElementById("stackInfo");
-  if (board && info) {
-    const hint = info.textContent ?? "";
-    const tile = (e: Event) => (e.target as Element).closest?.<HTMLElement>(".ti") ?? null;
-    const hi = (t: HTMLElement, on: boolean) => {
-      qsa(".ti.on").forEach((o) => o !== t && o.classList.remove("on"));
-      t.classList.toggle("on", on);
-      info.textContent = "";
-      if (on) {
-        const b = document.createElement("b");
-        b.textContent = t.dataset.n ?? "";
-        info.append(b);
-        if (t.dataset.use) info.append(` · used in ${t.dataset.use}`);
-      } else info.textContent = hint;
-    };
-    ds.push(
-      listen(board, "pointerover", (e) => { const t = tile(e); if (t) hi(t, true); }),
-      listen(board, "pointerout", (e) => { const t = tile(e); if (t && !t.contains((e as PointerEvent).relatedTarget as Node | null)) hi(t, false); }),
-      listen(board, "focusin", (e) => { const t = tile(e); if (t) hi(t, true); }),
-      listen(board, "focusout", (e) => { const t = tile(e); if (t) hi(t, false); }),
-      listen(board, "click", (e) => { const t = tile(e); if (t) hi(t, !t.classList.contains("on")); }),
-    );
-  }
-
   /* copy email, with a text-selection fallback when the clipboard is blocked */
   const copy = document.getElementById("copy");
   if (copy) {
+    const flash = (text: string) => {
+      copy.textContent = text;
+      setTimeout(() => (copy.textContent = "Copy email"), 1600);
+    };
     ds.push(listen(copy, "click", async () => {
       try {
         await navigator.clipboard.writeText(email);
-        copy.textContent = "Copied";
-        setTimeout(() => (copy.textContent = "Copy email"), 1600);
+        flash("Copied");
       } catch {
         const r = document.createRange();
         r.selectNodeContents(qs("#mail"));
         const s = getSelection();
         s?.removeAllRanges();
         s?.addRange(r);
-        copy.textContent = "Press Ctrl+C";
+        flash("Email selected");
       }
     }));
   }

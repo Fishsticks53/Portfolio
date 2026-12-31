@@ -1,0 +1,74 @@
+/* Experience timeline and research cards. Page layout is in globals.css, project demos in demos.css. */
+/* experience timeline */
+.tline{position:relative}
+.tl-rail,.tl-fill{position:absolute;left:223px;top:10px;bottom:0;width:2px;border-radius:1px}
+.tl-rail{background:var(--line)}
+.tl-fill{background:var(--acc);transform-origin:top;transform:scaleY(var(--p,1));box-shadow:0 0 14px rgba(var(--glow),.55)}
+.tj{display:grid;grid-template-columns:190px 28px 1fr;gap:0 20px;padding:0 0 48px}
+.tj:last-child{padding-bottom:0}
+.tj .when{color:var(--mut);font-size:14px;padding-top:4px;text-align:right}
+.tj .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);background:var(--bg);justify-self:center;margin-top:7px;position:relative;z-index:1;box-shadow:0 0 0 6px rgba(var(--glow),.12)}
+.now{font-size:12px;color:var(--bg);background:var(--acc);padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:3px;font-weight:600}
+.tj.cur .dot{background:var(--acc);animation:pulse 2.4s ease-in-out 2}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(var(--glow),.04)}}
+.tj h3{font:500 22px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 2px}
+.tj .org{color:var(--mut);margin:0 0 10px}
+.tj ul{margin:0;padding-left:18px;color:var(--soft);font-size:16px}.tj li{margin-bottom:5px}
+.tj.js .pp{opacity:0;transform:translateY(14px) scale(.97)}
+.tj.js .dot{opacity:0;transform:scale(.3)}
+.tj.js.in .pp,.tj.js.in .dot{opacity:1;transform:none;transition:opacity 420ms var(--out),transform 560ms cubic-bezier(.34,1.45,.64,1);transition-delay:calc(var(--i,0)*85ms)}
+@media (max-width:720px){.tj{grid-template-columns:28px 1fr;gap:0 14px}.tj .dot{grid-column:1;grid-row:1/span 2}.tj .when{grid-column:2;text-align:left;padding-top:0}.tj .tb{grid-column:2;grid-row:2}.tl-rail,.tl-fill{left:13px}}
+
+/* research and study: a paper page, a college card, a certificate */
+.rs{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4vw,48px);align-items:start}
+.side{display:grid;gap:20px}
+.paper{background:#0d1018;border:1px solid var(--line2);border-radius:6px;padding:clamp(20px,3vw,36px);box-shadow:0 24px 60px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+.pp-top{display:flex;justify-content:space-between;gap:12px;font:500 10.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:10px}
+.pp-title{font:400 clamp(20px,2.4vw,27px)/1.25 var(--serif);text-align:center;margin:20px auto 10px;max-width:30ch;text-wrap:balance}
+.pp-au{text-align:center;font:400 14px/1.5 var(--sans);color:var(--soft);margin:0 0 22px}
+.pp-au b{font-weight:500}.pp-au b.me{color:#fff;box-shadow:inset 0 -2px 0 var(--acc)}
+.pp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pp-cols h4{font:italic 600 13px var(--font-spectral-semibold-italic);margin:0 0 10px;color:var(--fg)}
+.sk{display:block;height:5px;border-radius:3px;background:#59607a;opacity:.5;margin-bottom:8px;width:var(--w);transform-origin:left}
+.paper.js .sk{transform:scaleX(0)}
+.paper.js.in .sk{transform:none;transition:transform 520ms var(--out);transition-delay:calc(var(--i)*45ms)}
+.fig{border:1px solid var(--line);border-radius:6px;padding:10px;margin:12px 0 6px;display:flex;align-items:center;gap:6px;font-size:11px}
+.fig span{flex:1;text-align:center;padding:6px 4px;border:1px solid var(--line2);border-radius:4px}
+.fig span.v{border-color:var(--acc);background:var(--acc-soft)}.fig em{color:var(--mut);font-style:normal}
+.figc{font:italic 400 11px var(--serif);color:var(--mut);margin:0 0 14px}
+.pp-ft{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:12px;font-size:12px;color:var(--mut)}
+.pp-ft a{color:var(--fg);border-bottom:1px solid var(--line2)}
+.vit{border:1px solid var(--line2);border-radius:16px;padding:22px;background:radial-gradient(120% 100% at 0% 0%,rgba(var(--glow),.12),transparent 60%),var(--bg2)}
+.vit h3{font:400 clamp(22px,2.4vw,28px)/1.2 var(--serif);margin:0 0 4px}
+.vit .deg{color:#c5c9da;margin:0 0 16px;font-size:15px}
+.vit dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.vit dt{color:var(--mut)}.vit dd{margin:0}
+.scale{display:flex;gap:4px}
+.scale i{flex:1;height:8px;border-radius:2px;background:var(--line2);position:relative;overflow:hidden}
+.scale i b{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(var(--f))}
+.vit.js .scale i b{transform:scaleX(0)}
+.vit.js.in .scale i b{transform:scaleX(var(--f));transition:transform 500ms var(--out);transition-delay:calc(var(--i)*60ms)}
+.cert{border:1px solid var(--line2);border-radius:16px;padding:6px;background:var(--bg2)}
+.cert-in{border:1px dashed var(--line2);border-radius:11px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;position:relative;overflow:hidden}
+.seal{position:relative;width:64px;height:64px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.04);display:grid;place-items:center}
+.seal svg.aws{width:40px;height:40px;fill:#FF9900}
+.seal .ok{position:absolute;right:-7px;bottom:-7px;width:22px;height:22px;border-radius:50%;background:var(--ok);display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg2)}
+.seal .ok svg{width:12px;height:12px;fill:none;stroke:#06140c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cert h3{font:500 18px/1.25 var(--sans);margin:0 0 2px}.cert p{margin:0;color:var(--mut);font-size:14px}
+.cert-in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);transform:translateX(-120%)}
+@media (hover:hover) and (pointer:fine){.cert-in:hover::after{transform:translateX(120%);transition:transform 900ms var(--io)}}
+.cert.js .seal{transform:scale(.6);opacity:0}
+.cert.js.in .seal{transform:none;opacity:1;transition:transform 520ms cubic-bezier(.34,1.45,.64,1),opacity 300ms ease}
+@media (max-width:860px){.rs{grid-template-columns:1fr}}
+@media (max-width:560px){.pp-cols{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  .tj.cur .dot{animation:none}
+}
+
+/* Printing must not depend on having scrolled: show everything the reveals are still holding back. */
+@media print{
+  .pre,.tj.js .pp,.tj.js .dot,.cert.js .seal,.say span.dim{opacity:1;transform:none;transition:none}
+  .paper.js .sk{transform:none}
+  .vit.js .scale i b{transform:scaleX(var(--f))}
+}

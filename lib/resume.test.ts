@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseResume, parseMarkdown } from "./resume.ts";
 
-const real = readFileSync(new URL("../content/resume.md", import.meta.url), "utf8");
+const real = readFileSync(new URL("../content/resume.md", import.meta.url), "utf8").replace(/\r\n/g, "\n"); // Windows checkouts have CRLF
 
 test("the real resume file parses into every section the site needs", () => {
   const r = parseResume(real);
@@ -41,4 +41,11 @@ test("a mistake fails with a message that names the problem", () => {
   assert.throws(() => parseMarkdown("stray text\n## A"), /text before the first/);
   assert.throws(() => parseMarkdown("---\nname: x\n"), /never closed/);
   assert.throws(() => parseResume(real.replace("### Gatekeeper | Code-quality checks for AI coding agents | ", "### Gatekeeper | | ")), /tagline is empty/);
+  assert.throws(() => parseResume(real.replace("note: every", "notes: every")), /unknown key "notes:"/);
+});
+
+test("the headline splits into plain, struck and circled runs, and projects keep their note", () => {
+  const r = parseResume(real.replace(/^headline:.*$/m, "headline: A ~~b~~ **c** d"));
+  assert.deepEqual(r.headline, [{ text: "A " }, { text: "b", mark: "strike" }, { text: " " }, { text: "c", mark: "circle" }, { text: " d" }]);
+  assert.equal(r.projects[0].note, "every finding carries its evidence");
 });

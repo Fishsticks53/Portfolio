@@ -7,7 +7,7 @@
 web
 
 ## Stack
-Delegated by the user ("completely your choice"). Chosen: Next.js (static export) + TypeScript + Tailwind CSS + Motion. Reason: matches the owner's resume skills, static output deploys free anywhere, and a build-time content step makes the resume file the single source of truth. Dependency list still needs explicit approval before install.
+Delegated by the user ("completely your choice"). Chosen: Next.js (static export) + TypeScript + plain CSS. Reason: matches the owner's resume skills, static output deploys free anywhere, and a build-time content step makes the resume file the single source of truth. Dependency list still needs explicit approval before install.
 
 ## Users
 Monish S, a CS graduate (VIT, B.Tech, CGPA 9.01/10, Jul 2026) working as a full-stack developer, presenting themself for two purposes:
@@ -26,7 +26,7 @@ A single engineer who spans applied research (published clinical-NLP work, aspec
 
 ## Capabilities and Constraints
 - Single source of truth: edit one `.md` file, rebuild, every section updates. No resume fact lives anywhere else in the code.
-- Content sections (from the resume): summary, education, experience (3 roles), projects (4), publication (IConSCEPT 2025, DOI 10.1109/IConSCEPT66142.2025.11436852), technical skills, certification (AWS Certified Cloud Practitioner), contact links.
+- Content sections (from the resume): summary, education, experience (3 roles), projects (5), publication (IConSCEPT 2025, DOI 10.1109/IConSCEPT66142.2025.11436852), technical skills, certification (AWS Certified Cloud Practitioner), contact links.
 - Static hosting, no backend. No contact form in v1.
 - Undecided: deploy host and domain; live demo URLs; project screenshots; LinkedIn URL on the resume (`linkedin.com/in/Monish`) looks like a placeholder and needs confirmation.
 - Reduced-motion and no-WebGL fallbacks required.

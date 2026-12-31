@@ -4,7 +4,8 @@
 export type Fact = { value: string; label: string };
 export type Job = { role: string; org: string; dates: string; now: boolean; points: string[] };
 export type Tool = { name: string; description: string };
-export type Project = { name: string; tagline: string; dates: string; stack: string[]; paragraphs: string[]; tools: Tool[] };
+export type Project = { name: string; tagline: string; dates: string; stack: string[]; note?: string; paragraphs: string[]; tools: Tool[] };
+export type Segment = { text: string; mark?: "strike" | "circle" };
 export type Skill = { name: string; usedIn?: string };
 export type SkillGroup = { group: string; items: Skill[] };
 export type Resume = {
@@ -13,10 +14,12 @@ export type Resume = {
   company: string;
   location: string;
   email: string;
-  phone: string;
+  phone?: string;
   github: string;
   linkedin?: string;
   resumeFile: string;
+  headline: Segment[];
+  openTo: string;
   summary: string;
   facts: Fact[];
   experience: Job[];
@@ -36,6 +39,15 @@ const fail = (msg: string): never => {
 
 const parts = (s: string) => s.split("|").map((p) => p.trim());
 const csv = (s: string) => s.split(",").map((p) => p.trim()).filter(Boolean);
+/** Splits "plain ~~struck~~ **circled**" into runs the hero can draw on. */
+const marks = (s: string): Segment[] =>
+  s.split(/(~~[^~]+~~|\*\*[^*]+\*\*)/).filter(Boolean).map((t) =>
+    t.startsWith("~~") && t.endsWith("~~") ? { text: t.slice(2, -2), mark: "strike" }
+    : t.startsWith("**") && t.endsWith("**") ? { text: t.slice(2, -2), mark: "circle" }
+    : { text: t });
+
+/** The "key: value" lines an item may have; anything else is a typo that would silently vanish. */
+const KEYS = ["stack", "note", "authors", "venue", "year", "doi", "degree", "location", "cgpa"];
 
 /** Splits the file into a header and sections of items. Exported for tests. */
 export function parseMarkdown(source: string) {
@@ -75,6 +87,7 @@ export function parseMarkdown(source: string) {
       (item ?? sec).bullets.push(line.slice(2).trim());
     } else {
       const kv = item && line.match(/^([a-z][A-Za-z]*):\s*(.+)$/);
+      if (kv && !KEYS.includes(kv[1])) fail(`line ${i + 1}: unknown key "${kv[1]}:"`);
       if (kv && item) item.props[kv[1]] = kv[2].trim();
       else (item ?? sec).paras.push(line);
     }
@@ -104,6 +117,7 @@ export function parseResume(source: string): Resume {
       tagline: need(tagline, `${where} tagline`),
       dates: need(dates, `${where} dates`),
       stack: csv(it.props.stack ?? ""),
+      note: it.props.note,
       paragraphs: it.paras,
       tools: it.bullets.map((b) => {
         const [tname, description] = parts(b);
@@ -131,10 +145,12 @@ export function parseResume(source: string): Resume {
     company: meta1("company"),
     location: meta1("location"),
     email: meta1("email"),
-    phone: meta1("phone"),
+    phone: meta.phone || undefined,
     github: meta1("github"),
     linkedin: meta.linkedin || undefined,
     resumeFile: meta1("resume"),
+    headline: marks(meta1("headline")),
+    openTo: meta1("openTo"),
     summary: need(section("Summary").paras.join(" "), '"## Summary"'),
     facts: section("Facts").bullets.map((b) => {
       const [value, label] = parts(b);

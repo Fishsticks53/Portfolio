@@ -1,21 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Spectral } from "next/font/google";
+import { Caveat, Figtree, Spectral } from "next/font/google";
 import "./globals.css";
+import "./sections.css";
+import "./demos.css";
+import { loadResume } from "@/lib/content";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 const spectral = Spectral({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-spectral" });
-const spectralLightItalic = Spectral({ subsets: ["latin"], weight: "300", style: "italic", variable: "--font-spectral-light-italic" });
 const spectralSemiboldItalic = Spectral({ subsets: ["latin"], weight: "600", style: "italic", variable: "--font-spectral-semibold-italic" });
 
-export const metadata: Metadata = {
-  title: "Monish S · Full Stack Developer",
-  description: "Full-stack developer working on AI agents, NLP and tools that check AI-generated code. Projects, experience and a published paper.",
-};
-export const viewport: Viewport = { themeColor: "#06070b", colorScheme: "dark", viewportFit: "cover" };
+export function generateMetadata(): Metadata {
+  const r = loadResume();
+  return { title: `${r.name} · ${r.title}`, description: r.summary };
+}
+export const viewport: Viewport = { themeColor: "#0a0a14", colorScheme: "dark light", viewportFit: "cover" };
+
+// Runs before first paint so a saved light theme does not flash dark.
+const savedTheme = 'if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${spectral.variable} ${spectralLightItalic.variable} ${spectralSemiboldItalic.variable}`}>
+    <html lang="en" className={`${figtree.variable} ${caveat.variable} ${spectral.variable} ${spectralSemiboldItalic.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: savedTheme }} />
+      </head>
       <body>{children}</body>
     </html>
   );

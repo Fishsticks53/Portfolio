@@ -12,12 +12,12 @@ export function Research({ r }: { r: Resume }) {
   return (
     <section id="writing">
       <div className="sh">
-        <h2 data-perch>Research <span className="serif">Papers</span></h2>
+        <h2>Research Papers</h2>
         <span className="kick">{pub.shortVenue} {pub.year}</span>
       </div>
       <div className="rs" id="rs">
-        <article className="paper" data-perch aria-label="The published paper, laid out like an IEEE conference page">
-          <div className="pp-top"><span>{pub.year} International Conference on Signal Processing, Computation, Electronics, Power and Telecommunication</span><span>{pub.shortVenue}</span></div>
+        <article className="paper" aria-label="The published paper, laid out like an IEEE conference page">
+          <div className="pp-top"><span>{pub.venue}</span><span>{pub.shortVenue}</span></div>
           <h3 className="pp-title">{pub.title}</h3>
           <p className="pp-au">
             {pub.authors.map((a, n) => (
@@ -37,7 +37,7 @@ export function Research({ r }: { r: Resume }) {
           <div className="pp-ft"><span className="num">DOI {pub.doi}</span><a href={`https://doi.org/${pub.doi}`}>Open the paper</a></div>
         </article>
         <div className="side">
-          <article className="vit" data-perch>
+          <article className="vit">
             <h3>{edu.institution}</h3>
             <p className="deg">{edu.degree}</p>
             <dl>
@@ -49,7 +49,7 @@ export function Research({ r }: { r: Resume }) {
               {Array.from({ length: 10 }, (_, n) => <i key={n} style={v("--i", n)}><b style={v("--f", n < Math.floor(parseFloat(edu.cgpa)) ? 1 : n === Math.floor(parseFloat(edu.cgpa)) ? +(parseFloat(edu.cgpa) % 1).toFixed(2) : 0)} /></i>)}
             </div>
           </article>
-          <article className="cert" data-perch>
+          <article className="cert">
             <div className="cert-in">
               <span className="seal">
                 <svg className="aws" viewBox="0 0 24 24" role="img" aria-label="Amazon Web Services logo"><path d={AWS_PATH} /></svg>

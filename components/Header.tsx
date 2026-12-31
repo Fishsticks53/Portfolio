@@ -4,16 +4,18 @@ import { asset } from "@/lib/paths";
 export function Header({ r }: { r: Resume }) {
   return (
     <header>
-      <div className="wrap nav">
+      <nav className="nav" aria-label="Main">
         <a className="brand" href="#top">{r.name}</a>
         <ul>
-          <li><a href="#work" data-react="curious">Projects</a></li>
-          <li><a href="#experience" data-react="curious">Experience</a></li>
-          <li><a href="#writing" data-react="curious">Research Papers</a></li>
-          <li><a href="#contact" data-react="curious">Contact</a></li>
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#writing">Research</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-        <a className="btn" href={asset(r.resumeFile)} download>Resume</a>
-      </div>
+        <button className="sw" id="theme" type="button" aria-label="Light theme" aria-pressed="false" />
+        <a className="btn pri" href={asset(r.resumeFile)} download>Resume</a>
+      </nav>
     </header>
   );
 }

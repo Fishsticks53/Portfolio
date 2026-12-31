@@ -8,12 +8,16 @@ phone: +91 94886 26333
 github: https://github.com/Fishsticks53
 linkedin:
 resume: My_Resume.pdf
+headline: I build full-stack software and the tools that ~~trust~~ **check** what AI writes.
+openTo: Open to full-stack and AI engineering roles.
 ---
 
 <!--
   THE SINGLE SOURCE OF TRUTH FOR THE SITE.
   Edit this file, run `npm run build` (or push to main), and every section updates.
   Format: "## Section", "### Item | field | field", "key: value" lines, "- bullets", plain paragraphs.
+  In `headline:`, ~~word~~ is struck through in red pen and **word** is circled.
+  A project's optional `note:` is the handwritten line shown when you point at it.
   Leave `linkedin:` empty to hide the link. HTML comments like this one are ignored.
 -->
 
@@ -45,21 +49,25 @@ Computer Science graduate with experience in natural language processing, AI age
 
 ### Gatekeeper | Code-quality checks for AI coding agents | Jun 2026 – Present
 stack: TypeScript, PostgreSQL, React, MCP
+note: every finding carries its evidence
 An independent tool that checks AI-generated code and tracks changes in a codebase’s structure and quality over time.
 Fifteen TypeScript packages sit behind a command line, an MCP server, a REST API and a React dashboard. ESLint, Knip, dependency-cruiser and jscpd run in a sandbox and every finding carries its evidence. Over 1,200 automated unit, security and integration tests, all written independently.
 
 ### CARESUM | Verification-driven clinical dialogue summarization | Jun 2025 – Aug 2025
 stack: Python, Transformers, FastAPI, Docker
+note: each sentence checked for facts
 Turns doctor–patient conversations into structured clinical notes, with a focus on catching factual errors in the generated summary.
 A Generator–Verifier–Judge pipeline: a model drafts the note, a fine-tuned classifier checks each sentence for factual consistency, and a language model reviews and refines the output. Published at IConSCEPT 2025.
 
 ### ReviewOp + FACET | Aspect-based sentiment analysis | Jan 2026 – Jun 2026
 stack: PyTorch, FastAPI, React
+note: finds aspects it never saw
 ReviewOp analyzes reviews with a few-shot Prototypical Network that finds implicit aspects and categories it never saw in training.
 FACET is a mixture-of-experts model that groups review aspects across different domains without needing domain labels. The work began in a team project on model-agnostic meta-learning for aspect-based sentiment analysis, using the SemEval and MAMS datasets.
 
 ### Cool Tools | Local developer toolkit | Sep 2026 – Present
 stack: FastAPI, React, TypeScript
+note: runs on your own machine
 Eight local-first utilities for common development tasks, built with FastAPI, React and TypeScript. Everything runs on your own machine. Pick a tool to watch it work.
 - CodePack | Builds a focused, filtered project bundle for sharing with AI coding tools.
 - AgentSync | Keeps AI agent instructions and skills aligned across Claude, Codex, and Antigravity.
@@ -72,6 +80,7 @@ Eight local-first utilities for common development tasks, built with FastAPI, Re
 
 ### Space7 | Real-time community chat app | Feb 2026 – Apr 2026
 stack: React Native, TypeScript, Socket.IO, Node.js
+note: membership checked before chat
 Moved the cross-platform mobile app from Expo to bare React Native CLI and built 14 screens, including real-time chat, invite-link joining, search, notifications, profile editing and password reset.
 Built real-time messaging over Socket.IO, with server-side membership checks before a user can join a space’s chat room.
 Fixed backend security flaws involving unauthorized reads of private spaces, impersonated messages, deletes across spaces and exposed user emails. Each fix is covered by a regression test.

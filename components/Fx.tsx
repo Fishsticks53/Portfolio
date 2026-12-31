@@ -1,29 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
-import type { Tool } from "@/lib/resume";
 
 /** Attaches every client-side effect after hydration. The page is complete without it. */
-export function Fx({ email, tools }: { email: string; tools: Tool[] }) {
+export function Fx({ email }: { email: string }) {
   useEffect(() => {
     let stopped = false;
     const stop: Array<() => void> = [];
     const cleanup = () => stop.splice(0).forEach((s) => s());
     const load = async () => {
-      try {
-        const [page, stages] = await Promise.all([import("@/lib/fx/page"), import("@/lib/fx/stages")]);
-        if (stopped) return;
-        stop.push(page.initPage(email));
-        stop.push(stages.initStages(tools));
-        if (!matchMedia("(hover:none) and (pointer:coarse)").matches) {
-          const pip = await import("@/lib/fx/pip");
-          if (!stopped) stop.push(pip.initPip());
+      const [page, pills] = await Promise.all([import("@/lib/fx/page"), import("@/lib/fx/pills")]);
+      if (stopped) return;
+      // Started one by one, so a failure in one does not take the other with it.
+      for (const init of [() => page.initPage(email), pills.initPills]) {
+        try {
+          stop.push(init());
+        } catch (e) {
+          console.error(e);
         }
-      } catch {
-        cleanup();
       }
     };
-    const run = () => { void load(); };
+    const run = () => { load().catch(console.error); };
     let cancelSchedule: () => void;
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(run, { timeout: 700 });
@@ -37,6 +34,6 @@ export function Fx({ email, tools }: { email: string; tools: Tool[] }) {
       cancelSchedule();
       cleanup();
     };
-  }, [email, tools]);
+  }, [email]);
   return null;
 }
