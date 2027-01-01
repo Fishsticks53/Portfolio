@@ -2,6 +2,7 @@
 
 // Two phones: an invite is accepted, the server checks membership, then the room connects.
 import { useEffect, useRef, useState } from "react";
+import { createClock } from "./clock";
 
 // How long each step holds: invite, checking, connected, then one message at a time.
 // It plays once and stays on the last step; under 5 seconds, so it needs no pause control.
@@ -12,22 +13,21 @@ export function Space7() {
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(DONE);
   const [seen, setSeen] = useState(false);
+  const [clock] = useState(() => createClock(HOLD, setStep, DONE));
 
   useEffect(() => {
     if (!ref.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(([e]) => {
       setSeen(e.isIntersecting);
-      if (e.isIntersecting) setStep(0);
+      if (e.isIntersecting) clock.play();
+      else clock.stop();
     }, { threshold: 0.4 });
     io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!seen || step === DONE) return;
-    const t = setTimeout(() => setStep((s) => s + 1), HOLD[step]);
-    return () => clearTimeout(t);
-  }, [seen, step]);
+    return () => {
+      io.disconnect();
+      clock.stop();
+    };
+  }, [clock]);
 
   return (
     <div className="demo s7" ref={ref} role="group" aria-label="Space7 mobile app animated example">

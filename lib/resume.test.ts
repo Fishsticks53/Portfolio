@@ -18,7 +18,7 @@ test("the real resume file parses into every section the site needs", () => {
   assert.equal(r.education.cgpa, "9.01/10");
   assert.equal(r.certification.name, "AWS Certified Cloud Practitioner");
   assert.equal(r.skills.length, 4);
-  assert.equal(r.linkedin, undefined);
+  assert.equal(r.linkedin, "https://www.linkedin.com/in/monish-s-699639269/");
   assert.equal(r.facts.length, 2);
 });
 

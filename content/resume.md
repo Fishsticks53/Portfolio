@@ -6,7 +6,7 @@ location: Vellore, India
 email: smonish2003@gmail.com
 phone: +91 94886 26333
 github: https://github.com/Fishsticks53
-linkedin:
+linkedin: https://www.linkedin.com/in/monish-s-699639269/
 resume: My_Resume.pdf
 headline: I build full-stack software and the tools that ~~trust~~ **check** what AI writes.
 openTo: Open to full-stack and AI engineering roles.

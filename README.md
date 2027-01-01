@@ -28,7 +28,7 @@ To replace the downloadable resume, overwrite `public/My_Resume.pdf` and keep `r
 npm install        # once
 npm run dev        # local site at http://localhost:3000
 npm run typecheck  # TypeScript
-npm test           # checks that content/resume.md parses (node's built-in test runner)
+npm test           # resume.md parsing, the demo clock and the pill physics (node's built-in test runner)
 npm run build      # static site into ./out
 npm run check      # all three above
 ```
@@ -49,7 +49,7 @@ For a custom domain later, point the domain at Pages and drop `BASE_PATH` from t
 ## Layout
 
 - `content/resume.md`: the single source of truth
-- `lib/resume.ts`: parser and types; `lib/resume.test.ts`: its tests
+- `lib/resume.ts`: parser and types (`*.test.ts` files hold the tests)
 - `app/`, `components/`: the page, rendered to static HTML at build time
 - `components/demos/`: the animated project demos
 - `lib/fx/`: client-side effects (skill pills, scroll behavior). The page is complete without the demos and effects moving, and they respect `prefers-reduced-motion`.

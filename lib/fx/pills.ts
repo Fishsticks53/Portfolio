@@ -1,6 +1,7 @@
 // The skill pills: they fall into their box, rest on each other and can be grabbed and thrown.
 // Reduced motion keeps the plain wrapped list. Focus, hover or tap names where a tool was used.
 import { $, qsa, listen, all, clamp, reducedMotion, type Disposer } from "./util";
+import { boxHeight, scatter, step } from "./physics";
 
 type Pill = { el: HTMLElement; x: number; y: number; vx: number; vy: number; w: number; h: number; sx?: number; sy?: number };
 
@@ -24,42 +25,6 @@ export function initPills(): Disposer {
   let held: Pill | null = null;
   let px = 0, py = 0, raf = 0, last = 0, quiet = 0, visible = false;
 
-  const step = () => {
-    const W = box.clientWidth, H = box.clientHeight;
-    for (const p of pills) {
-      if (p === held) continue;
-      p.vy += 0.45;
-      p.vx *= 0.99;
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.y + p.h > H) { p.y = H - p.h; p.vy *= -0.35; p.vx *= 0.85; }
-      if (p.x < 0 || p.x + p.w > W) p.vx *= -0.6;
-    }
-    // Push overlapping pairs apart along the shallower axis; a few passes keep piles stable.
-    for (let pass = 0; pass < 3; pass++) {
-      for (let i = 0; i < pills.length; i++) for (let j = i + 1; j < pills.length; j++) {
-        const a = pills[i], b = pills[j];
-        const dx = b.x + b.w / 2 - (a.x + a.w / 2), dy = b.y + b.h / 2 - (a.y + a.h / 2);
-        const ox = (a.w + b.w) / 2 - Math.abs(dx), oy = (a.h + b.h) / 2 - Math.abs(dy);
-        if (ox <= 0 || oy <= 0) continue;
-        if (ox < oy) {
-          const s = Math.sign(dx) || 1;
-          if (a !== held) a.x -= (s * ox) / 2;
-          if (b !== held) b.x += (s * ox) / 2;
-          [a.vx, b.vx] = [b.vx * 0.6, a.vx * 0.6];
-        } else {
-          const s = Math.sign(dy) || 1;
-          if (a !== held) a.y -= (s * oy) / 2;
-          if (b !== held) b.y += (s * oy) / 2;
-          a.vy = b.vy = (a.vy + b.vy) / 4;
-        }
-      }
-      for (const p of pills) {
-        p.x = clamp(p.x, 0, Math.max(0, W - p.w));
-        p.y = Math.min(p.y, H - p.h);
-      }
-    }
-  };
   const draw = () => {
     let moved = 0;
     for (const p of pills) {
@@ -79,7 +44,7 @@ export function initPills(): Disposer {
       // Keep the remainder for the next frame; after a long gap, drop the backlog.
       if (n > 4) { n = 4; last = now; }
       else last += n * STEP;
-      while (n--) step();
+      while (n--) step(pills, box.clientWidth, box.clientHeight, held);
       quiet = draw() || held ? 0 : quiet + 1;
     }
     if (visible && quiet < 30) raf = requestAnimationFrame(frame);
@@ -92,16 +57,13 @@ export function initPills(): Disposer {
     }
   };
 
-  // Tall enough for the pile; narrow boxes stack in looser columns, so they get more room.
   let width = 0;
   const fit = (sizes: { w: number; h: number }[]) => {
     width = box.clientWidth;
-    const area = sizes.reduce((sum, s) => sum + s.w * s.h, 0);
-    box.style.height = `${Math.max(460, Math.ceil((area * (width < 900 ? 2.1 : 1.5)) / width))}px`;
+    box.style.height = `${boxHeight(sizes, width)}px`;
   };
-  // Scattered above the box, to fall in.
   const place = () => {
-    pills.forEach((p, i) => Object.assign(p, { x: (i * 197) % Math.max(1, box.clientWidth - p.w), y: -60 - i * 34, vx: ((i % 5) - 2) * 0.8, vy: 0 }));
+    scatter(pills, box.clientWidth);
     draw();
   };
   // A new width needs a new box height and pill sizes; old positions would not fit, so they fall again.

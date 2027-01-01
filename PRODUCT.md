@@ -22,13 +22,13 @@ A single engineer who spans applied research (published clinical-NLP work, aspec
 
 ## Operating Context
 - All site content is generated at build time from one human-edited Markdown resume file; updating the resume means editing that file and rebuilding.
-- The downloadable resume PDF is currently `My_Resume.pdf` in the project root.
+- The downloadable resume PDF is `public/My_Resume.pdf`.
 
 ## Capabilities and Constraints
 - Single source of truth: edit one `.md` file, rebuild, every section updates. No resume fact lives anywhere else in the code.
 - Content sections (from the resume): summary, education, experience (3 roles), projects (5), publication (IConSCEPT 2025, DOI 10.1109/IConSCEPT66142.2025.11436852), technical skills, certification (AWS Certified Cloud Practitioner), contact links.
 - Static hosting, no backend. No contact form in v1.
-- Undecided: deploy host and domain; live demo URLs; project screenshots; LinkedIn URL on the resume (`linkedin.com/in/Monish`) looks like a placeholder and needs confirmation.
+- Undecided: deploy host and domain; live demo URLs; project screenshots.
 - Reduced-motion and no-WebGL fallbacks required.
 
 ## Brand Commitments
@@ -36,7 +36,7 @@ A single engineer who spans applied research (published clinical-NLP work, aspec
 - Name: Monish S. GitHub: github.com/Fishsticks53.
 
 ## Evidence on Hand
-- `My_Resume.pdf` (two pages): the only confirmed content.
+- `public/My_Resume.pdf` (two pages): the only confirmed content.
 - No testimonials, screenshots, demo URLs, metrics beyond those printed on the resume, or customer names. None may be invented; unfilled slots render as clearly marked placeholders or are omitted.
 
 ## Product Principles

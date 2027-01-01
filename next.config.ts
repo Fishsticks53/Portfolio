@@ -10,6 +10,7 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  agentRules: false, // stops `next dev` writing AGENTS.md
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
