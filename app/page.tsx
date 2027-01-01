@@ -1,5 +1,5 @@
 import { loadResume } from "@/lib/content";
-import { Header, Footer } from "@/components/Header";
+import { Header } from "@/components/Header";
 import { Hero, Intro } from "@/components/Hero";
 import { Work } from "@/components/Work";
 import { Experience } from "@/components/Experience";
@@ -24,7 +24,6 @@ export default function Page() {
           <Contact r={r} />
         </div>
       </main>
-      <Footer r={r} />
       <Fx email={r.email} />
     </>
   );

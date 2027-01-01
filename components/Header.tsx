@@ -19,14 +19,3 @@ export function Header({ r }: { r: Resume }) {
     </header>
   );
 }
-
-export function Footer({ r }: { r: Resume }) {
-  return (
-    <footer>
-      <div className="wrap">
-        <span>{r.name} · {r.location}</span>
-        <span>Built from <span className="num">content/resume.md</span></span>
-      </div>
-    </footer>
-  );
-}
