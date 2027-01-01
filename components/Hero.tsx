@@ -19,7 +19,7 @@ export function Hero({ r }: { r: Resume }) {
           : <span key={i}>{s.text}</span>,
         )}
       </h1>
-      <p className="who">{r.title} at {r.company} · {r.location}</p>
+      <p className="who">At {r.company} · {r.location}</p>
       <a className="badge" href="#work" aria-label="See the work">
         <svg viewBox="0 0 150 150" aria-hidden="true">
           <path id="ring" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0" fill="none" />
