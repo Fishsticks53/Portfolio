@@ -8,7 +8,7 @@ phone: +91 94886 26333
 github: https://github.com/Fishsticks53
 linkedin: https://www.linkedin.com/in/monish-s-699639269/
 resume: My_Resume.pdf
-headline: I build full-stack software and the tools that ~~trust~~ **check** what AI writes.
+headline: Full-stack developer building **AI agents** and developer tools.
 openTo: Open to full-stack and AI engineering roles.
 ---
 
